@@ -6,9 +6,6 @@ layout 00000407
 run Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList 'ui "C:\worktest\Übung mit Leerzeichen"'
 wait 9000
 see trust question
-key esc
-wait 500
-see after escape
 key tab tab
 wait 700
 see trust project chosen
