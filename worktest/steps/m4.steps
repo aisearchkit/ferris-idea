@@ -1,0 +1,62 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+on Trust Project
+wait 2500
+click 512 453
+wait 4000
+see trusted
+click 20 579
+wait 5000
+type git --version
+key enter
+wait 1500
+see terminal by mouse
+click 957 466
+wait 800
+double 130 118
+wait 1200
+see src unfolded
+right 130 118
+wait 1000
+on New
+wait 1200
+see new menu
+key esc
+key esc
+right 140 118
+wait 1000
+on Open Containing Folder
+wait 4000
+see explorer
+windows
+key alt+f4
+wait 1500
+right 140 118
+wait 1000
+on Open in Terminal
+wait 5000
+see open in terminal
+right 157 190
+wait 1000
+see after right click on a file
+key esc
+click 927 17
+wait 1200
+see more menu
+read
+key esc
+click 109 17
+wait 1000
+on Close Project
+wait 3000
+see closed project

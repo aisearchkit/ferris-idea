@@ -1,0 +1,45 @@
+close System Properties
+key win+d
+wait 1000
+key win+r
+wait 1500
+type C:\worktest\app\ferris-idea.exe
+key enter
+await New Project
+see started from the run dialog
+key ctrl+o
+wait 2000
+see ctrl o
+windows
+key ctrl+alt+s
+wait 2500
+see ctrl alt s
+windows
+key esc
+key tab tab tab enter
+wait 1500
+see three tabs and enter
+key down down enter
+wait 1500
+see arrows and enter
+key alt+n
+wait 1000
+key ctrl+n
+wait 1500
+see ctrl n
+key win+up
+wait 1500
+see maximised by win up
+windows
+key win+down
+wait 1000
+key win+left
+wait 2000
+see snapped by win left
+windows
+key esc
+key alt+f4
+wait 3000
+see after alt f4
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id

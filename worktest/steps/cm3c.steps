@@ -1,0 +1,35 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+click 955 17
+wait 1500
+windows
+right 450 17
+wait 1500
+see right click on the bar
+read
+key esc
+key alt+space
+wait 1500
+see alt space
+read
+key esc
+wait 500
+see after escape

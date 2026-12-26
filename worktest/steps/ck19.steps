@@ -1,0 +1,4 @@
+run New-Item -ItemType Directory -Force C:\worktest\state | Out-Null; foreach ($n in 'Ada','Grace','Emmy') { cmd /c "C:\worktest\app\ferris-idea.exe serve --add-person $n --state-dir C:\worktest\state 2>&1" }
+run cmd /c "C:\worktest\app\ferris-idea.exe serve --people --state-dir C:\worktest\state 2>&1"
+run cmd /c "C:\worktest\app\ferris-idea.exe serve --audit-head --state-dir C:\worktest\state 2>&1"
+see nothing to see

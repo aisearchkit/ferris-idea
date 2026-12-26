@@ -1,0 +1,67 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+on Trust Project
+wait 2500
+click 512 453
+wait 4000
+see trusted
+double 140 142
+wait 2500
+click 600 87
+wait 300
+type mausäöü{}
+wait 500
+see typed
+click 20 96
+wait 2500
+see commit window with an unsaved file
+click 200 340
+type maus commit mit hook
+click 82 424
+wait 5000
+see after commit
+read
+run git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt"))
+click 600 87
+type noch
+wait 300
+click 200 340
+type verboten
+click 82 424
+wait 5000
+see refused by the hook
+read
+run git log --oneline -3
+click 20 56
+wait 800
+click 967 17
+wait 1500
+type needle
+wait 1500
+see search everywhere all
+click 445 97
+wait 2500
+see search everywhere text
+read
+double 400 175
+wait 2500
+see text hit opened
+click 1001 17
+wait 1200
+on Theme...
+wait 1500
+see theme popup
+read
+on Ferris IDEA Light
+wait 2000
+see light

@@ -1,0 +1,41 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+double 140 142
+wait 2000
+click 600 87
+type offen
+wait 500
+click 1001 17
+wait 2500
+see close button with unsaved text
+read
+windows
+on Cancel
+wait 1000
+see cancelled
+click 1001 17
+wait 2000
+on Don't Save
+wait 4000
+see welcome after close
+read
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id

@@ -1,0 +1,87 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+on Trust Project
+wait 2500
+click 512 453
+wait 4000
+see trusted
+double 140 142
+wait 2500
+click 600 87
+wait 300
+type maus
+wait 500
+click 20 96
+wait 2500
+click 200 600
+type maus commit mit hook
+wait 300
+click 82 657
+wait 5000
+see after commit
+run Set-Location "C:\worktest\Übung mit Leerzeichen"; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt"))
+click 600 87
+type noch
+wait 300
+click 200 600
+type verboten
+wait 300
+click 82 657
+wait 5000
+see refused by the hook
+read
+run Set-Location "C:\worktest\Übung mit Leerzeichen"; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt"))
+click 20 56
+wait 800
+right 140 166
+wait 1200
+see file menu
+read
+on Delete...
+wait 2000
+see delete question
+read
+on Cancel
+wait 800
+right 157 190
+wait 1200
+on Rename...
+wait 1500
+see rename
+key esc
+click 262 17
+wait 1800
+see branch popup
+read
+key esc
+click 20 659
+wait 3000
+see git log
+read
+click 1001 17
+wait 1200
+on Settings...
+wait 2500
+on Font
+wait 1500
+see font page
+click 485 279
+wait 1000
+see font larger
+click 952 94
+wait 800
+see settings closed
+click 109 17
+wait 1200
+see project menu
+read

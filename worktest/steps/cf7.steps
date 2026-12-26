@@ -1,0 +1,58 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process notepad
+wait 3000
+type a
+focus notepad
+key win+d
+wait 1500
+key win+d
+wait 4000
+focus notepad
+type 1
+wait 800
+focus notepad
+see notepad one after win d
+click 400 300
+wait 800
+focus notepad
+type 2
+wait 800
+see notepad two after a click in the text
+key win+d
+wait 1500
+key win+d
+wait 4000
+focus notepad
+click 400 90
+wait 800
+focus notepad
+type 3
+wait 800
+see notepad three after a click on the title bar
+key win+d
+wait 1500
+key win+d
+wait 4000
+focus notepad
+key alt+tab
+wait 1500
+focus notepad
+key alt+tab
+wait 1500
+focus notepad
+type 4
+wait 800
+see notepad four after alt tab
+key win+d
+wait 1500
+key win+d
+wait 4000
+focus notepad
+wait 8000
+focus notepad
+type 5
+wait 800
+see notepad five after a longer wait

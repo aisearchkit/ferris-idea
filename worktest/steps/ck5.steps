@@ -1,0 +1,80 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key alt+1
+wait 1000
+see tree hidden or focused
+key alt+1
+wait 1000
+see alt 1 twice
+key ctrl+shift+n
+wait 1500
+see go to file with nothing open
+key esc
+wait 500
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+f4
+wait 1000
+see last tab closed
+key ctrl+shift+n
+wait 1500
+see go to file after the last tab
+key esc
+wait 500
+key alt+9
+wait 2000
+see git
+key alt+9
+wait 800
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type x
+wait 400
+key ctrl+f4
+wait 1200
+key esc
+wait 800
+key ctrl+shift+n
+wait 1500
+see go to file after a question
+key esc
+key ctrl+alt+s
+wait 2500
+key esc
+wait 800
+key ctrl+e
+wait 1500
+see recent files after settings
+key esc
+key alt+1
+wait 1000
+see alt 1 after all

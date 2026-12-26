@@ -1,0 +1,12 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process explorer C:\worktest\app
+wait 4000
+see explorer
+double 340 300
+wait 9000
+see started from explorer
+windows
+read

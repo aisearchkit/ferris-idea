@@ -1,0 +1,40 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type crlf
+wait 1200
+key enter
+wait 2000
+key alt+1
+wait 1000
+key alt+1
+wait 1000
+see alt 1 twice with an editor
+key ctrl+shift+n
+wait 1500
+see go to file
+key esc
+key ctrl+end
+type ungesichert
+wait 300
+key ctrl+f4
+wait 2000
+see closed the tab
+key ctrl+shift+n
+wait 1500
+see go to file after the last tab
+key esc
+run Get-Content "C:\worktest\Übung mit Leerzeichen"\crlf.txt

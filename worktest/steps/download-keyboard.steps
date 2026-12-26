@@ -1,0 +1,33 @@
+# As after a download: the ZIP is marked, unpacked with Explorer, the program started with a double click.
+run New-Item -ItemType Directory C:\dl | Out-Null; Copy-Item C:\worktest\*.zip C:\dl\ferris.zip; Get-Content C:\dl\ferris.zip -Stream Zone.Identifier
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\dl
+wait 4000
+see folder
+key down
+key shift+f10
+wait 1500
+see menu by keyboard
+key esc
+run Expand-Archive C:\dl\ferris.zip C:\dl\ferris; Get-ChildItem -Recurse C:\dl\ferris -Filter *.exe | ForEach-Object { Set-Content $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" }
+run Start-Process C:\dl\ferris\ferris-idea-1.16.0-windows-x86_64
+wait 4000
+type ferris
+key enter
+wait 5000
+see smartscreen
+key tab
+wait 400
+see focus after tab
+key enter
+wait 1500
+see after enter
+key tab tab
+wait 400
+see focus in more info
+key enter
+wait 7000
+see running
+windows

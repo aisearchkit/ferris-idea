@@ -1,0 +1,30 @@
+# Moving, enlarging and closing the project window by mouse alone.
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList "ui","--selftest" -RedirectStandardError C:\worktest\selftest-err.txt
+wait 14000
+layout 00000407
+see project window
+drag 600 17 400 200
+wait 1500
+see dragged once
+windows
+drag 380 4 300 120
+wait 1500
+windows
+double 450 8
+wait 1500
+windows
+click 1015 5
+wait 1500
+see top right corner clicked
+click 932 17
+wait 1500
+see three dots
+read
+key esc
+click 109 17
+wait 1200
+read
+windows

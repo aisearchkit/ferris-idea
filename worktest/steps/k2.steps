@@ -1,0 +1,68 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type crlf
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type tasteäöü{}
+key ctrl+s
+wait 1000
+key ctrl+k
+wait 2500
+see commit by ctrl k
+type tasten commit
+key ctrl+enter
+wait 5000
+see after commit
+run git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short
+key ctrl+shift+f
+wait 1500
+type needle
+wait 2500
+see find in files
+key down
+key enter
+wait 2000
+see hit opened
+key esc
+key shift shift
+wait 1200
+type hello
+wait 2000
+see search everywhere
+key enter
+wait 2000
+see symbol opened
+key alt+f12
+wait 5000
+type echo "a{b}[c]@d\e|f~"
+key enter
+wait 1500
+see terminal with altgr
+key alt+1
+wait 1000
+see alt 1 out of the terminal
+key alt+f12
+wait 1000
+key alt+f12
+wait 1000
+see alt f12 twice
+key ctrl+shift+a
+wait 1500
+see find action
+key esc

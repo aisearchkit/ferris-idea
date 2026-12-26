@@ -1,0 +1,62 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\db-demo"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key alt+1
+wait 700
+key alt+1
+wait 700
+key down down
+wait 500
+see sqlite row chosen
+key enter
+wait 2500
+see offer of a data source
+read
+key ctrl+enter
+wait 2500
+see after ctrl enter
+key enter
+wait 3000
+see after enter
+read
+key right
+wait 4000
+see tree opened by keys
+read
+key down
+key right
+wait 2500
+see second level by keys
+key down
+key right
+wait 2500
+see third level by keys
+key down
+key right
+wait 2500
+see fourth level by keys
+read
+key down
+key enter
+wait 3000
+see entry opened by keys
+read

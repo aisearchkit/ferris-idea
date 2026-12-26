@@ -1,0 +1,79 @@
+# The project window of the program's own self-test, used by hand while the test waits: a way round "no project can be opened".
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList "ui","--selftest" -RedirectStandardError C:\worktest\selftest-err.txt
+wait 14000
+layout 00000407
+see project window
+double 132 166
+wait 1500
+key ctrl+shift+n
+wait 1500
+see go to file
+type a.rs
+wait 1200
+key enter
+wait 1500
+see a.rs open
+key ctrl+end
+type // äöüß { [ ] } @ \ | ~
+wait 600
+see typed in the editor
+key ctrl+s
+wait 1200
+run $r = (Get-ChildItem $env:TEMP -Directory -Filter ferris-idea-ui-selftest-* | Select-Object -First 1).FullName; Get-Content "$r\a.rs" -Encoding UTF8; [BitConverter]::ToString([IO.File]::ReadAllBytes("$r\a.rs"))
+key ctrl+k
+wait 2000
+see commit
+type Zweiter { @ }
+wait 500
+see commit message typed
+key ctrl+enter
+wait 2500
+see after commit
+run git -C ((Get-ChildItem $env:TEMP -Directory -Filter ferris-idea-ui-selftest-* | Select-Object -First 1).FullName) log --oneline --stat
+key esc
+key ctrl+shift+f
+wait 1500
+type fn {
+wait 1500
+see find in files
+key esc
+key shift shift
+wait 1200
+type a@b
+wait 1200
+see search everywhere
+key esc
+key ctrl+shift+a
+wait 1200
+type theme
+wait 1200
+see find action
+key esc
+key ctrl+alt+s
+wait 2500
+see settings
+type font
+wait 1200
+see settings search
+key esc
+key esc
+wait 500
+key alt+space
+wait 1200
+see system menu
+key esc
+key win+left
+wait 2000
+see snapped
+windows
+key esc
+key ctrl+q
+wait 1000
+key alt+f4
+wait 3000
+see after alt f4
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id

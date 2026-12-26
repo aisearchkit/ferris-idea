@@ -1,0 +1,36 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key alt+1
+wait 1000
+see project view closed no editor
+key ctrl+shift+n
+wait 1500
+see go to file
+key esc
+key alt+1
+wait 1500
+see alt 1 again
+key shift shift
+wait 1500
+see double shift
+key esc
+key alt+9
+wait 1500
+see alt 9
+click 500 200
+wait 500
+key ctrl+shift+n
+wait 1500
+see go to file after a click

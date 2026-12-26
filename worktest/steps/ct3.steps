@@ -1,0 +1,20 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process explorer C:\worktest\app
+wait 4000
+double 340 300
+wait 9000
+see started from explorer
+focus ferris-idea
+type xyz
+wait 600
+see typed into the search field
+key alt
+wait 900
+see alt in the start window
+key esc
+wait 400
+focus ferris-idea
+windows

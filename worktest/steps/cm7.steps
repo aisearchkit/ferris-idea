@@ -1,0 +1,40 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on New Project
+wait 1500
+click 600 162
+type Probe
+on Create Git repository
+wait 400
+see new project filled
+click 783 294
+wait 8000
+see made
+read
+run Get-ChildItem $env:USERPROFILE\Probe -Force | Format-Table Name
+click 829 17
+wait 1500
+type probe
+wait 2000
+see search everywhere
+key esc
+click 863 17
+wait 1200
+on Theme...
+wait 1500
+on Ferris IDEA Light
+wait 2000
+see light
+click 863 17
+wait 1200
+on Settings...
+wait 2500
+on Font
+wait 1500
+click 485 279
+wait 1000
+see font larger

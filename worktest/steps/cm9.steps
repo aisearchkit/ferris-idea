@@ -1,0 +1,32 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\cargo-demo
+click 577 484
+wait 6000
+click 912 106
+wait 2500
+see trust question by the banner
+click 512 486
+wait 4000
+key esc
+wait 400
+see opened
+double-on Cargo.toml
+wait 2000
+click 659 17
+wait 1500
+see run list
+read
+on cargo run
+wait 1000
+click 727 17
+wait 25000
+see cargo run
+read

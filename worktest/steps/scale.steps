@@ -1,0 +1,19 @@
+# 125 %, as a person sets it in the display settings (value of the user, taken over by a broadcast or not; the picture tells)
+close System Properties
+key win+d
+wait 1000
+run Start-Process ms-settings:display
+wait 6000
+see display settings
+read
+on 100% (Recommended)
+wait 1500
+see scale list
+on 125%
+wait 5000
+see set to 125
+run Get-Process SystemSettings -ErrorAction SilentlyContinue | Stop-Process
+run Start-Process C:\worktest\app\ferris-idea.exe
+wait 7000
+see program at 125
+windows

@@ -1,0 +1,51 @@
+# By keyboard, first half.
+close System Properties
+key win+d
+wait 1000
+key win+r
+wait 1500
+layout 00000407
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see after start
+read
+windows
+key tab
+wait 700
+see question after tab
+key tab
+wait 700
+see question after two tabs
+key enter
+wait 5000
+see answered
+key ctrl+shift+n
+wait 1500
+see go to file
+type crlf
+wait 1500
+see go to file typed
+key enter
+wait 2500
+key ctrl+end
+type äöü{}
+wait 500
+see typed
+key ctrl+s
+wait 1500
+run [BitConverter]::ToString([IO.File]::ReadAllBytes("C:\worktest\Übung mit Leerzeichen\crlf.txt"))
+key alt+f12
+wait 6000
+see terminal
+type echo hallo; git --version; from-later
+key enter
+wait 4000
+see terminal output
+read
+key ctrl+shift+n
+wait 1500
+see go to file out of the terminal
+key esc
+windows

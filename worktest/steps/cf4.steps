@@ -1,0 +1,39 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process notepad
+wait 3000
+type a
+wait 500
+key win+d
+wait 1500
+key win+d
+wait 4000
+windows
+type b
+wait 1000
+see notepad after win d twice
+key alt+f4
+wait 1000
+key tab
+key enter
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+wait 1000
+type a
+wait 500
+key win+d
+wait 1500
+key win+d
+wait 4000
+windows
+type b
+wait 1000
+see welcome after win d twice
+click 700 400
+wait 500
+type c
+wait 1000
+see welcome after a click

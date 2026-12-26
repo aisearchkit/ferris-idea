@@ -1,0 +1,40 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 4000
+see open is refused
+on New Project
+wait 3000
+see new project
+read
+key esc
+wait 1000
+on Customize
+wait 1500
+see customize
+read
+on Learn
+wait 1500
+see learn
+on Projects
+on Clone Repository
+wait 2000
+see clone
+read
+key esc
+on SSH
+wait 1500
+see ssh
+click 889 31
+wait 3000
+see closed
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id
+run Get-WinEvent -FilterHashtable @{LogName='Application';StartTime=(Get-Date).AddMinutes(-10)} | Where-Object Message -match 'ferris' | Format-List TimeCreated, Id, Message

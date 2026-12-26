@@ -1,0 +1,61 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+a
+wait 1200
+type theme
+wait 1200
+key enter
+wait 1500
+see theme popup
+key down
+wait 800
+key enter
+wait 1500
+see theme changed
+key ctrl+alt+s
+wait 2500
+type font
+wait 1200
+see settings font
+key tab tab tab
+wait 500
+see settings focus
+key esc
+wait 500
+see settings closed
+key ctrl+shift+n
+wait 1200
+type readme
+wait 1200
+key enter
+wait 3000
+see readme
+key alt+f4
+wait 4000
+see after alt f4
+windows
+key alt+f4
+wait 3000
+windows
+run Get-Process | Where-Object Name -match 'ferris|OpenConsole|conhost|powershell' | Format-Table Name, Id, StartTime
+run Get-ChildItem -Recurse $env:USERPROFILE\.config\ferris-idea -File | ForEach-Object { "== $($_.FullName) $($_.Length)" }
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe
+key enter
+wait 8000
+see second start
+windows

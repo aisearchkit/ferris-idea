@@ -1,0 +1,28 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+on Trust Project
+wait 2500
+click 512 453
+wait 4000
+see trusted
+click 797 17
+wait 1500
+see configurations with a mouse
+key esc
+click 797 17
+wait 1500
+see configurations again
+key esc
+click 927 17
+wait 1200
+see more menu

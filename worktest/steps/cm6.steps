@@ -1,0 +1,46 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+double 130 118
+wait 1200
+double-on lauf.py
+wait 2500
+click 727 17
+wait 7000
+see python run by mouse
+read
+click 20 579
+wait 5000
+type git --version; python --version; cargo --version; npm --version; from-later
+key enter
+wait 4000
+see terminal versions
+click 16 17
+wait 1000
+on Exit
+wait 5000
+see after exit
+windows
+run Get-Process | Where-Object Name -match 'ferris|OpenConsole|conhost' | Format-Table Name, Id, StartTime
+run Start-Process C:\worktest\app\ferris-idea.exe
+wait 9000
+see started again
+read
+windows

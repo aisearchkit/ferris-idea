@@ -1,0 +1,43 @@
+run Start-Process explorer.exe -ArgumentList 'C:\worktest\cargo-demo'
+wait 4000
+key down
+key menu
+wait 1500
+see menu key in explorer
+key esc
+key alt+f4
+wait 1000
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key down down
+wait 500
+key menu
+wait 1500
+see menu key in the project view
+key esc
+wait 500
+right 140 142
+wait 1200
+see right click for comparison
+key esc
+key ctrl+shift+n
+wait 1200
+type lauf
+wait 1200
+key enter
+wait 2000
+key menu
+wait 1500
+see menu key in the editor

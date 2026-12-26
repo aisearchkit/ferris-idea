@@ -1,0 +1,49 @@
+run rustup component add rust-analyzer 2>&1 | Out-Null; rust-analyzer --version
+run 1..200000 | ForEach-Object { "zeile $_ mit etwas text" } | Set-Content C:\worktest\cargo-demo\gross.txt
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type main.rs
+wait 1200
+key enter
+wait 2000
+wait 25000
+key ctrl+end
+type fn falsch() -> i32 { "text" }
+wait 8000
+see problem shown
+key alt+6
+wait 2000
+see problems window
+read
+click 429 235
+wait 1500
+see gutter menu
+key enter
+wait 15000
+see test run
+key ctrl+shift+n
+wait 1200
+type gross
+wait 1200
+key enter
+wait 2000
+see large file
+key ctrl+end
+wait 1000
+type schnell getippt am ende
+wait 600
+see large file end

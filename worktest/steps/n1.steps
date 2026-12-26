@@ -1,0 +1,35 @@
+# New project by mouse; then a file, run it.
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+on New Project
+wait 1500
+click 600 162
+type Probe
+on Create Git repository
+wait 400
+see new project filled
+click 783 294
+wait 7000
+see made
+read
+windows
+right 200 94
+wait 1500
+see context menu of the project
+read
+run Get-ChildItem $env:USERPROFILE\Probe -Force | Format-Table Name
+key esc
+key alt+f4
+wait 4000
+see after alt f4
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id
+run Start-Process C:\worktest\app\ferris-idea.exe
+wait 7000
+see started again
+read
+windows

@@ -1,0 +1,70 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key alt+1
+wait 1000
+key alt+1
+wait 1000
+key down down
+wait 400
+see row chosen
+key ctrl+c
+wait 1000
+see after ctrl c in the tree
+key ctrl+v
+wait 2500
+see after ctrl v in the tree
+key esc
+wait 500
+key alt+1
+wait 700
+key alt+1
+wait 1000
+key down down
+key del
+wait 1500
+key shift+tab
+wait 300
+key enter
+wait 2500
+see deleted
+focus ferris-idea
+key ctrl+z
+wait 2500
+see ctrl z asks
+key enter
+wait 2500
+see ctrl z undone
+key ctrl+shift+z
+wait 2500
+see redo asks
+key enter
+wait 2500
+see after redo enter
+run Get-ChildItem -Name 'C:\worktest\Übung mit Leerzeichen'
+key ctrl+z
+wait 2500
+see ctrl z again
+key enter
+wait 2500
+see undone again
+run Get-ChildItem -Name 'C:\worktest\Übung mit Leerzeichen'

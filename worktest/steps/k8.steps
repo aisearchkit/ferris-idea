@@ -1,0 +1,32 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type crlf
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type verbotenes
+key ctrl+s
+wait 1000
+key ctrl+k
+wait 2500
+type verboten
+key ctrl+enter
+wait 5000
+see refused by the hook
+read
+run Set-Location "C:\worktest\Übung mit Leerzeichen"; git log --oneline -3; Get-Content .git\hook-ran.txt; git status --short

@@ -1,0 +1,68 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key alt+ins
+wait 1500
+see new menu
+key enter
+wait 1500
+type neue datei.txt
+key enter
+wait 2000
+see new file made
+type inhalt
+key ctrl+s
+wait 700
+key ctrl+a
+key ctrl+c
+key end
+key ctrl+v
+key ctrl+v
+wait 700
+see pasted
+key ctrl+z
+wait 500
+see undone
+key alt+1
+wait 700
+key shift+f10
+wait 1500
+see context menu
+key esc
+key shift+f6
+wait 1500
+see rename
+key esc
+key del
+wait 1500
+see delete
+key esc
+key alt+9
+wait 2500
+see git
+key ctrl+t
+wait 2500
+see update
+key esc
+key ctrl+shift+k
+wait 2500
+see push
+key esc
+key ctrl+shift+a
+wait 1000
+type terminal
+wait 1500
+see find action
+key esc
+run Get-ChildItem "C:\worktest\Übung mit Leerzeichen" | Select-Object Name, Length

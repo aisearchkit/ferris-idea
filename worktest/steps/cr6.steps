@@ -1,0 +1,63 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+alt+s
+wait 2500
+type ai
+wait 1500
+see settings for ai
+read
+click 101 347
+wait 1500
+see ai settings
+read
+click 265 176
+wait 1500
+click 456 271
+wait 4000
+see ai on with the plan
+read
+click 329 353
+wait 6000
+see plan accepted
+read
+click 951 100
+wait 1000
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 1500
+key ctrl+shift+a
+wait 1200
+type start link
+wait 1500
+see link actions
+read
+key esc
+wait 500
+click 998 101
+wait 4000
+see chat window
+read
+run Get-CimInstance Win32_Process | Where-Object ExecutablePath -notmatch 'Windows' | Format-Table ProcessId, Name

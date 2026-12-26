@@ -1,0 +1,33 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+click 460 81
+type a{b[c]d}e@f\g|h~i€j
+wait 700
+see typed with altgr
+key home
+key shift+end
+key del
+type äöüßÄÖÜ!"§$%&/()=?
+wait 700
+see umlauts and shift
+key home
+key shift+end
+key del
+type x
+ctrlalt 7 8 q
+type y
+wait 700
+see typed with ctrl and alt
+key alt+f4
+wait 2500
+windows
+run Start-Process notepad
+wait 3000
+layout 00000407
+type a{b[c]d}e@f\g|h~i€j
+wait 500
+see the same in notepad

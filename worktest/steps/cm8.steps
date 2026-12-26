@@ -1,0 +1,51 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\db-demo
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+double-on kunden.sqlite
+wait 3000
+see offer of a data source
+read
+click 768 665
+wait 3000
+see saved
+read
+click 998 142
+wait 2500
+see database window
+click 662 127
+wait 4000
+see opened by the arrow
+read
+click 679 148
+wait 2500
+see second level
+read
+click 695 169
+wait 2500
+see third level
+read
+click 711 190
+wait 2500
+see fourth level
+read
+double 754 174
+wait 3000
+see table opened
+read

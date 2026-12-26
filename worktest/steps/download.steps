@@ -1,0 +1,43 @@
+# As after a download: the ZIP is marked, unpacked with Explorer, the program started with a double click.
+run New-Item -ItemType Directory C:\dl | Out-Null; Copy-Item C:\worktest\*.zip C:\dl\ferris.zip; Get-Content C:\dl\ferris.zip -Stream Zone.Identifier
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\dl
+wait 4000
+see folder
+right-on ferris
+wait 2000
+see context menu
+read
+on Extract All
+wait 3000
+see extract
+read
+click 690 564
+wait 30000
+see extracted
+read
+windows
+double 420 275
+wait 3000
+see inside
+read
+double 400 303
+wait 5000
+see smartscreen
+on More info
+wait 1500
+see more info
+read
+on Run anyway
+wait 7000
+see running
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id, Path
+close Welcome to Ferris IDEA
+wait 2500
+double 400 303
+wait 6000
+see second double click
+windows

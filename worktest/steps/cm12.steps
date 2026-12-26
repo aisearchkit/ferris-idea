@@ -1,0 +1,85 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type erstens
+wait 600
+click 16 17
+wait 900
+click 96 17
+wait 900
+see edit list
+click 96 17
+wait 900
+see edit pressed again
+key esc
+key esc
+key esc
+wait 400
+click 16 17
+wait 900
+click 96 17
+wait 900
+wheel 200 400 -2
+wait 700
+see edit list after two turns
+wheel 200 400 -30
+wait 900
+see end of the edit list
+read
+wheel 200 400 30
+wait 900
+see top of the edit list
+click 250 708
+wait 700
+see after a press on the arrow
+key esc
+key esc
+wait 500
+click 16 17
+wait 700
+click 137 17
+wait 700
+on Tool Windows
+wait 1000
+see sub menu
+read
+key esc
+key esc
+key esc
+wait 500
+click 16 17
+wait 700
+click 96 17
+wait 700
+on Find
+wait 1000
+see find sub menu
+key esc
+key esc
+key esc
+wait 500
+see text untouched

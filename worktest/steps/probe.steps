@@ -1,0 +1,16 @@
+display 1600 1000
+wait 1500
+windows
+run Get-CimInstance Win32_OperatingSystem | Select-Object -ExpandProperty Caption
+run Start-Process notepad
+wait 4000
+layout 00000407
+type äöüß { [ ] } @ \ | ~ € ok
+wait 800
+see notepad
+read
+run Start-Process C:\worktest
+wait 4000
+see explorer
+read
+windows

@@ -1,0 +1,32 @@
+run 1..200000 | ForEach-Object { "zeile $_ mit etwas text" } | Set-Content C:\worktest\cargo-demo\gross.txt
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type gross
+wait 1200
+key enter
+wait 2000
+wait 3000
+key ctrl+end
+wait 3000
+type schnell getippt
+see typed at once
+wait 5000
+see typed five seconds later
+key ctrl+s
+wait 3000
+see saved
+run (Get-Item C:\worktest\cargo-demo\gross.txt).Length; Get-Content C:\worktest\cargo-demo\gross.txt -Tail 1

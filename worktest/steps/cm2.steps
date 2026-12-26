@@ -1,0 +1,53 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+double 135 166
+wait 2500
+see right file
+click 600 87
+type ungesichert
+wait 800
+click 16 17
+wait 1000
+on Close Tab
+wait 1500
+see menu close asks
+read
+on Cancel
+wait 1000
+see cancel keeps text
+click 455 60
+wait 1500
+see close button asks
+on Cancel
+wait 800
+right 400 55
+wait 1000
+see tab menu
+on Close
+wait 1500
+see tab menu asks
+on Don't Save
+wait 1500
+see not saved
+double 135 166
+wait 2000
+see opened again
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt

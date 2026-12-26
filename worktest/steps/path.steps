@@ -1,0 +1,3 @@
+# The program's terminal, by the program's own command: PATH of the starting console, and a tool put on the registry's PATH after sign-in.
+close System Properties
+run & pwsh -NoProfile -File "$((Get-Location).Path)\worktest\path.ps1" 2>&1 | Out-String

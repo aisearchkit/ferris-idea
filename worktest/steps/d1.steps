@@ -1,0 +1,38 @@
+run python -m pip install --quiet debugpy pyright 2>&1 | Out-Null; python -c "import debugpy; print(debugpy.__version__)"
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type lauf
+wait 1200
+key enter
+wait 2000
+key down
+key ctrl+f8
+wait 700
+key ctrl+shift+f10
+wait 6000
+key shift+f9
+wait 15000
+see debug stopped
+read
+key f8
+wait 2500
+see stepped
+key f9
+wait 4000
+see resumed
+read
+run Get-Process | Where-Object Name -match 'python' | Format-Table Name, Id

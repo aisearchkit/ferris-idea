@@ -1,0 +1,39 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key alt+f12
+wait 5000
+key esc
+wait 600
+see terminal after esc
+key shift+esc
+wait 1000
+see terminal after shift esc
+key ctrl+tab
+wait 1000
+see terminal after ctrl tab
+key alt+home
+wait 800
+key ctrl+e
+wait 1000
+see terminal after ctrl e
+key f4
+key alt+4
+wait 800
+key ctrl+f4
+wait 1000
+see terminal after ctrl f4
+key shift shift
+wait 1500
+see terminal after double shift

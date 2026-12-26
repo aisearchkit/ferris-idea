@@ -1,0 +1,38 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\npm-demo"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type index.js
+wait 1200
+key enter
+wait 2000
+key alt+shift+f10
+wait 1500
+see run popup
+read
+type npm
+wait 700
+key enter
+wait 15000
+see npm run
+read

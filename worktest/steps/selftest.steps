@@ -1,0 +1,6 @@
+close System Properties
+key win+d
+wait 1000
+run $s = Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList 'ui','--selftest' -PassThru -RedirectStandardOutput C:\worktest\out\selftest.txt -RedirectStandardError C:\worktest\out\selftest-err.txt; $n = 0; while (-not $s.HasExited -and $n -lt 115) { Start-Sleep 10; $n++; if ($n -in 1, 2, 4, 8, 16, 32, 64) { Shot "selftest-$($n * 10)s" } }; "ended $($s.HasExited) code $($s.ExitCode)"
+see at the end
+run Get-Content C:\worktest\out\selftest.txt -Tail 60

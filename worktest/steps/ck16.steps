@@ -1,0 +1,77 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key alt+1
+wait 1000
+key alt+1
+wait 1000
+key down down
+wait 400
+see row chosen
+key ctrl+c
+wait 1000
+see after ctrl c in the tree
+key ctrl+v
+wait 2500
+see after ctrl v in the tree
+key esc
+wait 500
+key alt+1
+wait 700
+key alt+1
+wait 1000
+key down down
+key del
+wait 1500
+key shift+tab
+wait 300
+key enter
+wait 2500
+see deleted
+key ctrl+z
+wait 3000
+see first ctrl z
+key alt+1
+wait 1000
+key alt+1
+wait 1000
+key ctrl+z
+wait 3000
+see ctrl z with the tree focused again
+key esc
+wait 500
+key alt
+wait 800
+key right
+wait 500
+key down
+wait 300
+key up
+wait 400
+see edit menu by keys
+key enter
+wait 2000
+see undo asked by the menu keys
+key enter
+wait 2500
+see undone by the menu keys
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt

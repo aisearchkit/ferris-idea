@@ -1,0 +1,48 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\go-demo"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type main.go
+wait 1200
+key enter
+wait 2000
+key down
+key down
+key down
+key down
+key down
+key down
+key ctrl+f8
+wait 800
+see breakpoint
+key shift+f9
+wait 3000
+see debug just asked
+wait 15000
+see debug answer
+read
+key alt+5
+wait 1500
+see debug window
+read
+run Get-Process | Where-Object Name -match 'ferris|java|go|dlv|node|debug' | Format-Table Name, Id, StartTime

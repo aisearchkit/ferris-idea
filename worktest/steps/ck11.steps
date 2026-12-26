@@ -1,0 +1,72 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type readme
+wait 1200
+key enter
+wait 2000
+key ctrl+shift+a
+wait 1200
+type theme
+wait 1200
+key enter
+wait 1500
+see theme popup
+key down
+wait 800
+key enter
+wait 1500
+see theme changed
+key ctrl+shift+a
+wait 1200
+type increase font size in all
+wait 1500
+see font action
+key enter
+wait 1200
+see font larger
+key ctrl+shift+f
+wait 1500
+type needle
+wait 2500
+see find in files
+key enter
+wait 2000
+see hit opened
+key esc
+key alt+f4
+wait 5000
+see after alt f4
+windows
+key alt+f4
+wait 3000
+run Get-Process | Where-Object Name -match 'ferris|OpenConsole' | Format-Table Name, Id
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe
+key enter
+wait 9000
+see second start
+windows

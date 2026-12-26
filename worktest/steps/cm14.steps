@@ -1,0 +1,52 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+double 135 166
+wait 2500
+key ctrl+end
+type stand1
+key ctrl+s
+wait 1500
+key ctrl+end
+type stand2
+key ctrl+s
+wait 1500
+key ctrl+end
+type stand3
+key ctrl+s
+wait 1500
+click 16 17
+wait 1000
+see file menu
+on Local History
+wait 1000
+see sub menu
+on Show History
+wait 3000
+see history
+read
+click 200 200
+wait 1500
+see a version clicked
+on Revert
+wait 2500
+see after revert
+read
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; Get-Content lf.txt; Get-ChildItem .ferris-idea -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize -Wrap; Get-Process ferris-idea | Select-Object Id, MainWindowTitle | Format-Table

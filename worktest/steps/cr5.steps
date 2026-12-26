@@ -1,0 +1,53 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\db-demo
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+click 998 142
+wait 2500
+click 668 92
+wait 2500
+click 395 92
+wait 1500
+see kinds
+read
+on SQLite
+wait 2000
+see sqlite chosen
+read
+click 540 279
+type neu
+click 540 318
+type neu.sqlite
+wait 500
+see name typed
+click 383 665
+wait 3000
+see create file clicked
+read
+run Get-ChildItem C:\worktest\db-demo | Format-Table Name, Length
+run cmd /c "icacls C:\worktest\db-demo\neu.sqlite"; (Get-FileHash C:\worktest\db-demo\kunden.sqlite).Hash
+click 540 318
+key ctrl+a
+type kunden.sqlite
+wait 500
+click 383 665
+wait 3000
+see existing file refused
+read
+run (Get-FileHash C:\worktest\db-demo\kunden.sqlite).Hash

@@ -1,0 +1,33 @@
+run Start-Process explorer.exe -ArgumentList 'C:\worktest\cargo-demo'
+wait 4000
+see explorer before
+drag 320 275 320 247
+wait 2500
+see explorer after dragging
+run Get-ChildItem C:\worktest\cargo-demo -Recurse -File | Select-Object FullName
+key alt+f4
+wait 1000
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+layout 00000407
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+on Trust Project
+wait 2500
+click 512 453
+wait 4000
+see trusted
+drag 140 166 130 118
+wait 2500
+see dragged in the project view
+key enter
+wait 2000
+see after enter
+run Get-ChildItem 'C:\worktest\Übung mit Leerzeichen' -Recurse -File | Where-Object FullName -notmatch 'ferris-idea' | Select-Object FullName, Length

@@ -1,0 +1,26 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on New Project
+wait 1500
+click 600 162
+type Probe
+click 783 294
+wait 6000
+see after Create
+read
+run Get-ChildItem $env:USERPROFILE\Probe -Force | Format-Table Name
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen\src
+click 577 484
+wait 4000
+see another folder is refused too
+close Welcome to Ferris IDEA
+wait 2000
+run Start-Process C:\worktest\app\ferris-idea.exe
+wait 5000
+see second start recent projects

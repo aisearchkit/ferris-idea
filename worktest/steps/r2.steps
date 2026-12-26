@@ -1,0 +1,41 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+see cargo project
+read
+key ctrl+shift+n
+wait 1200
+type main.rs
+wait 1200
+key enter
+wait 6000
+see main open
+key ctrl+shift+f10
+wait 9000
+see run by ctrl shift f10
+read
+key alt+f12
+wait 5000
+type python --version; cargo --version
+key enter
+wait 3000
+see terminal versions
+click 795 17
+wait 1500
+see configurations
+read
+key esc
+wait 20000
+see later
+read

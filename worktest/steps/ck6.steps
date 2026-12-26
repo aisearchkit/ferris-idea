@@ -1,0 +1,98 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key alt
+wait 1000
+see alt alone
+key right
+wait 600
+see next menu
+key down down
+wait 500
+key right
+wait 700
+see arrows
+key esc
+wait 500
+see one step back
+key esc
+key esc
+wait 500
+type tippen
+wait 500
+see editor still has the focus
+key alt
+wait 700
+key right
+wait 400
+key enter
+wait 700
+key enter
+wait 1200
+see undo by menu
+key alt+space
+wait 1200
+see alt space
+windows
+read
+key esc
+wait 500
+see after escape of the window menu
+key win+up
+wait 1500
+see win up
+key win+down
+wait 1500
+windows
+see win down
+key win+up
+wait 1500
+windows
+key win+left
+wait 1500
+see win left
+windows
+key esc
+key win+up
+wait 1200
+key alt
+wait 800
+see file menu
+key down
+key down
+key down
+wait 500
+see third entry
+key down
+wait 300
+see fourth entry
+key enter
+wait 5000
+see project closed
+read
+windows

@@ -1,0 +1,67 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key alt+1
+wait 1000
+key alt+1
+wait 1000
+key down down
+wait 500
+see row chosen
+key menu
+wait 1500
+see menu key in the tree
+key esc
+wait 500
+key shift+f6
+wait 1500
+see rename field
+key ctrl+a
+type umbenannt.txt
+key enter
+wait 2500
+see renamed and focus
+key del
+wait 2000
+see delete asks
+key shift+tab
+wait 400
+see delete chosen
+key enter
+wait 2500
+see deleted
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt
+key ctrl+z
+wait 2500
+see delete undone
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt
+key ctrl+shift+n
+wait 1200
+type umbenannt
+wait 1200
+key enter
+wait 2000
+see text untouched
+key menu
+wait 1500
+see menu key in the editor
+key esc

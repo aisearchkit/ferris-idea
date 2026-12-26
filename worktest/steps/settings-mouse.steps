@@ -1,0 +1,60 @@
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Customize
+wait 1200
+see before
+on Ferris IDEA Light
+wait 1500
+see light theme
+click 350 452
+wait 800
+see font size field
+read
+on All Settings...
+wait 3000
+see all settings
+read
+windows
+key esc
+wait 800
+on Projects
+on New Project
+wait 1500
+on Name
+click 600 162
+type Probe
+wait 500
+see new project filled
+on Create
+wait 5000
+see new project made
+read
+run Get-ChildItem $env:USERPROFILE\Probe -Force | Format-Table Name
+# window: maximise, back, snap
+double 460 31
+wait 1500
+see maximised by a double click on the title
+windows
+double 460 12
+wait 1500
+windows
+drag 460 31 2 400
+wait 2000
+see dragged to the left edge
+windows
+close Welcome to Ferris IDEA
+wait 2500
+run Get-ChildItem -Recurse $env:USERPROFILE\.config\ferris-idea -File | ForEach-Object { "== $($_.FullName)"; if ($_.Length -lt 3000 -and $_.Extension -in '.toml','.json') { Get-Content $_.FullName } }
+run Start-Process C:\worktest\app\ferris-idea.exe
+wait 6000
+see second start
+windows
+on Customize
+wait 1200
+see second start customize
+close Welcome to Ferris IDEA
+wait 2500
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id

@@ -1,0 +1,84 @@
+# As window-keyboard, by mouse.
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList "ui","--selftest" -RedirectStandardError C:\worktest\selftest-err.txt
+wait 14000
+layout 00000407
+see project window
+read
+double 132 166
+wait 2000
+see a.rs open by double click
+click 600 87
+wait 300
+type // maus äöü { @ \ }
+wait 600
+see typed after a click
+run $r = (Get-ChildItem $env:TEMP -Directory -Filter ferris-idea-ui-selftest-* | Select-Object -First 1).FullName; Get-Content "$r\a.rs" -Encoding UTF8
+right 600 87
+wait 1000
+see context menu of the editor
+read
+key esc
+click 20 96
+wait 2500
+see commit by its button
+read
+click 200 340
+type maus commit { @ }
+wait 600
+see message typed
+click 82 424
+wait 3000
+see after the click on Commit
+run $r = (Get-ChildItem $env:TEMP -Directory -Filter ferris-idea-ui-selftest-* | Select-Object -First 1).FullName; git -C $r log --oneline --stat; Get-Content "$r\a.rs" -Encoding UTF8
+click 967 17
+wait 1500
+see search by its button
+key esc
+click 1001 17
+wait 2000
+see gear
+read
+on Settings...
+wait 2500
+see settings from the gear
+key esc
+key esc
+click 967 17
+wait 1200
+type a@b{
+wait 1200
+see search typed
+key esc
+click 14 44
+wait 200
+right 500 17
+wait 1200
+see right click on the top bar
+key esc
+double 600 17
+wait 1500
+see double click on the top bar
+windows
+double 600 17
+wait 1500
+drag 600 17 500 150
+wait 1500
+see dragged by the top bar
+click 210 471
+wait 2500
+see new terminal by the plus
+wheel 600 300 3
+click 109 17
+wait 1200
+see project menu
+read
+key esc
+windows
+key alt+f4
+wait 3000
+see after alt f4
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id

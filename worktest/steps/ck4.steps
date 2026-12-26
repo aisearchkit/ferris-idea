@@ -1,0 +1,92 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key alt+f12
+wait 5000
+type hallo
+key ctrl+c
+wait 700
+key ctrl+r
+wait 700
+type ec
+wait 500
+see ctrl r in the shell
+key esc
+wait 500
+see escape in the shell
+key ctrl+c
+type 1..3
+key enter
+wait 1200
+key alt+1
+wait 800
+see alt 1 leads out
+key down
+wait 400
+see tree has the focus
+key alt+f12
+wait 1000
+type zurueck
+wait 500
+see back in the terminal
+key alt+f12
+wait 1000
+see alt f12 leads out
+key alt+f12
+wait 800
+key ctrl+shift+a
+wait 1500
+type find in term
+wait 1500
+see find action from the terminal
+key enter
+wait 1500
+type zurueck
+wait 800
+see find in terminal
+key esc
+wait 500
+key ctrl+tab
+wait 1200
+see ctrl tab from the terminal
+key alt+f12
+wait 800
+key shift+esc
+wait 1000
+see shift escape hides it
+key alt+f12
+wait 1000
+key ctrl+shift+f
+wait 2000
+see ctrl shift f from the terminal
+key esc
+wait 500
+key shift shift
+wait 1500
+see double shift from the terminal
+key esc

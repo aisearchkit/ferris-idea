@@ -1,0 +1,48 @@
+# Uses the Windows preview as a person would: real mouse and key events, a picture after each step.
+# On this branch only. It reads one artifact of an earlier run, publishes nothing and needs no secret.
+name: windows work test
+on:
+  push:
+    branches: [try/windows-steps]
+    paths: [worktest/**]
+permissions:
+  contents: read
+  actions: read
+env:
+  # The run whose artifact "windows-x86_64" is tested: the one place to change for another build.
+  BUILD_RUN: "51940988346"
+jobs:
+  work:
+    name: ${{ matrix.steps }}
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        steps: [cr7s]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-x86_64
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/zip
+      - name: Prepare
+        shell: powershell
+        run: |
+          worktest\prepare.ps1 -From "$env:RUNNER_TEMP\zip"
+          # German keys, as AltGr is needed for { [ ] } @ \ | ~ there
+          Set-WinUserLanguageList de-DE, en-US -Force
+      - name: Work
+        shell: powershell
+        timeout-minutes: 25
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File worktest\driver.ps1 -Steps "worktest\steps\${{ matrix.steps }}.steps" -Out C:\worktest\out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pictures-${{ matrix.steps }}
+          path: C:\worktest\out
+          retention-days: 7

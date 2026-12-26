@@ -1,0 +1,48 @@
+run [Environment]::SetEnvironmentVariable('RA_LOG','info','User'); [Environment]::SetEnvironmentVariable('RA_LOG_FILE','C:\worktest\ra.log','User')
+run Set-Location C:\worktest\cargo-demo; cmd /c "rustup component add rust-analyzer 2>&1"; cmd /c "rust-analyzer --version 2>&1"; cmd /c "where rust-analyzer"
+close System Properties
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type main.rs
+wait 1200
+key enter
+wait 2000
+wait 30000
+key ctrl+end
+type fn falsch() -> i32 { "text" }
+key enter
+type mod nichtda;
+wait 30000
+key ctrl+s
+wait 40000
+key alt+6
+wait 2500
+see problems after a long wait
+read
+run Get-CimInstance Win32_Process | Where-Object Name -match 'rust-analyzer|cargo|rustc' | Format-List Name, CommandLine
+run Get-Content C:\worktest\ra.log -TotalCount 60
+run Get-Content C:\worktest\ra.log -Tail 25
+run Remove-Item Env:RA_LOG* -ErrorAction SilentlyContinue; cmd /c "rust-analyzer diagnostics C:\worktest\cargo-demo 2>&1"
+run Set-Location C:\worktest\cargo-demo; cmd /c "cargo check 2>&1"

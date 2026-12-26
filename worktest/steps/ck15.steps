@@ -1,0 +1,68 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see trust question
+key esc
+wait 500
+see after escape
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type eins
+key ctrl+s
+wait 1500
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see second start of the same project
+windows
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type zwei
+key ctrl+s
+wait 1500
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; Get-Content lf.txt; Get-ChildItem .ferris-idea -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize -Wrap; Get-Process ferris-idea | Select-Object Id, MainWindowTitle | Format-Table
+run (New-Object -ComObject WScript.Shell).AppActivate((Get-Process ferris-idea | Where-Object MainWindowTitle | Sort-Object StartTime | Select-Object -First 1).Id)
+wait 2000
+see first window
+windows
+key ctrl+end
+type drei
+key ctrl+s
+wait 1500
+key ctrl+shift+a
+wait 1200
+type show history
+wait 1500
+key enter
+wait 3000
+see history in the first window
+read
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; Get-Content lf.txt; Get-ChildItem .ferris-idea -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize -Wrap; Get-Process ferris-idea | Select-Object Id, MainWindowTitle | Format-Table

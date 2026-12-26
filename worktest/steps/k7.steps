@@ -1,0 +1,32 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+run Set-Location "C:\worktest\Übung mit Leerzeichen"; python -m venv .venv
+wait 15000
+key ctrl+shift+n
+wait 1200
+type lauf
+wait 1200
+key enter
+wait 4000
+see lauf with a venv
+key ctrl+shift+f10
+wait 9000
+see run with a venv
+read
+run Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList ui,C:\worktest\cargo-demo
+wait 9000
+see second project
+windows
+run Get-Process | Where-Object Name -match 'ferris' | Format-Table Name, Id

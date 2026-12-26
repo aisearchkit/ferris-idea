@@ -1,0 +1,46 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+key tab tab
+wait 700
+key enter
+wait 4000
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+f4
+wait 1500
+see ctrl f4 on a clean file
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type ungesichert
+wait 400
+key ctrl+f4
+wait 2000
+see ctrl f4 on a changed file
+key enter
+wait 2000
+see after enter
+key esc
+key alt+f4
+wait 2500
+see alt f4
+key enter
+wait 4000
+see after save all
+run Get-ChildItem 'C:\worktest\Übung mit Leerzeichen' -Recurse -File | Where-Object FullName -notmatch 'ferris-idea' | Select-Object Name, Length

@@ -1,0 +1,60 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+double 140 142
+wait 2500
+click 600 87
+wait 300
+type maus
+wait 500
+click 16 17
+wait 1000
+on Save All
+wait 1500
+see saved by menu
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt
+click 600 87
+type zwei
+wait 300
+click 20 96
+wait 2500
+see commit window with unsaved file
+click 200 600
+type maus commit mit hook
+wait 300
+see before commit
+click 82 657
+wait 5000
+see after commit
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt
+double-on lf.txt
+wait 300
+click 600 87
+type noch
+wait 1500
+see list follows the editor
+click 200 530
+type verboten
+wait 300
+click 82 608
+wait 5000
+see refused by the hook
+read
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt

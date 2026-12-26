@@ -1,0 +1,52 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type a
+click 16 17
+wait 1000
+on Open...
+wait 3000
+focus ferris-idea
+see open dialog
+click 700 600
+wait 1000
+focus ferris-idea
+type xyz
+wait 600
+see keys stay in the dialog after a click behind it
+click 750 17
+wait 800
+focus ferris-idea
+type 123
+wait 600
+see keys stay in the dialog after a click on the title bar
+key esc
+wait 1500
+focus ferris-idea
+type b
+wait 600
+see typed after the dialog

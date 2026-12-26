@@ -1,0 +1,49 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type powershell -NoProfile
+key enter
+wait 5000
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\Übung mit Leerzeichen"
+key enter
+wait 9000
+see opened from a console
+focus ferris-idea
+key alt
+wait 900
+see alt under the question
+key alt
+wait 900
+key tab
+wait 400
+key tab
+wait 400
+see tabbed twice
+key enter
+wait 3500
+see answered
+key alt
+wait 900
+see alt without a question
+key right right
+wait 500
+see menu by arrows
+key esc
+wait 400
+key esc
+wait 400
+key ctrl+shift+n
+wait 1200
+type lf.txt
+wait 1200
+key enter
+wait 2000
+key ctrl+end
+type a
+wait 600
+see typed
+windows

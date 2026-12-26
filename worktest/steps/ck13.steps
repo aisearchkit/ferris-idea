@@ -1,0 +1,32 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
+key enter
+wait 9000
+see trust question
+key enter
+wait 3000
+see safe mode by enter
+key ctrl+shift+a
+wait 1200
+type trust project
+wait 1500
+see trust action
+key enter
+wait 2000
+see trust asked again
+key tab
+wait 400
+see focus moved
+key tab
+wait 400
+see focus moved again
+key enter
+wait 3000
+see after answer
+read

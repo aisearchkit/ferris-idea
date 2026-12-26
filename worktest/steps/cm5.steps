@@ -1,0 +1,74 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+click 912 83
+wait 2500
+see trust question by the banner
+click 512 439
+wait 4000
+key esc
+wait 400
+see opened
+right 140 142
+wait 1200
+see file menu
+read
+on Open Containing Folder
+wait 4000
+see containing folder
+windows
+key alt+f4
+wait 1500
+right 130 118
+wait 1200
+on Open in Terminal
+wait 6000
+see open in terminal
+click 500 640
+type Get-Location
+key enter
+wait 1500
+see terminal place
+right 140 142
+wait 1200
+on Rename...
+wait 1500
+key ctrl+a
+type umbenannt.txt
+wait 300
+see rename field
+key enter
+wait 2500
+see renamed
+right-on umbenannt.txt
+wait 1200
+on Delete...
+wait 2000
+see delete question
+click 509 373
+wait 2500
+see deleted
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt
+click 200 400
+wait 300
+click 16 17
+wait 1000
+click 96 17
+wait 800
+see edit menu after delete
+on Undo
+wait 1500
+see undo asks
+click 674 194
+wait 2500
+see delete undone
+run Set-Location 'C:\worktest\Übung mit Leerzeichen'; git log --oneline --stat -3; Get-Content .git\hook-ran.txt; git status --short; Get-ChildItem -File | Select-Object Name, Length; [BitConverter]::ToString([IO.File]::ReadAllBytes("$pwd\crlf.txt")); Get-Content lf.txt

@@ -1,0 +1,22 @@
+# The whole way by mouse; keys only for typing text. Drafted before a build could open a project: the steps after "opened" are not tried.
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 7000
+see opened
+read
+windows
+on Trust Project
+wait 4000
+see trusted
+double-on crlf.txt
+wait 2500
+see file open
+read

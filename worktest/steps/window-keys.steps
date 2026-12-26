@@ -1,0 +1,47 @@
+# Characters behind AltGr in the editor, each on a line of its own; then the window by keys.
+close System Properties
+key win+d
+wait 1000
+run Start-Process C:\worktest\app\ferris-idea.exe -ArgumentList "ui","--selftest" -RedirectStandardError C:\worktest\selftest-err.txt
+wait 14000
+layout 00000407
+see project window
+double 132 166
+wait 1500
+key ctrl+end
+type 1~1
+key enter
+type 2
+key enter
+type 3
+key altgr+e
+type 3
+key enter
+type 4
+key altgr+m
+type 4
+key enter
+type 5
+key altgr+2
+key altgr+3
+type 5
+key enter
+type 6\6|6@6{6[6]6}6
+wait 500
+see characters
+key ctrl+s
+wait 1200
+run $r = (Get-ChildItem $env:TEMP -Directory -Filter ferris-idea-ui-selftest-* | Select-Object -First 1).FullName; Get-Content "$r\a.rs" -Encoding UTF8 -Raw
+key win+left
+wait 2000
+see after win left
+windows
+key esc
+key win+up
+wait 1500
+see after win up
+windows
+key win+down
+wait 1500
+see after win down
+windows
