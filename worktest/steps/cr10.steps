@@ -1,0 +1,45 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+key win+r
+wait 1500
+key ctrl+a
+type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
+key enter
+wait 9000
+see trust question
+key tab tab
+wait 700
+see trust project chosen
+key enter
+wait 4000
+key esc
+wait 400
+see opened
+key ctrl+shift+n
+wait 1200
+type main.rs
+wait 1200
+key enter
+wait 2000
+key down down down down down
+key ctrl+f8
+wait 800
+see breakpoint
+run Get-Command lldb-dap, codelldb, rust-lldb, lldb, gdb -ErrorAction SilentlyContinue | Format-Table Name, Source
+key shift+f9
+wait 4000
+see debug just asked
+wait 45000
+see debug answer
+read
+key f8
+wait 3000
+see one step over
+read
+key f9
+wait 4000
+see resumed
+read
+run Get-Process | Where-Object Name -match 'ferris|lldb|gdb|demo|cargo' | Format-Table Name, Id, StartTime

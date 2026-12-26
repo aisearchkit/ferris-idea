@@ -1,0 +1,60 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process C:\worktest\app\ferris-idea.exe
+await New Project
+on Open
+wait 3000
+click 430 454
+type C:\worktest\Übung mit Leerzeichen
+click 577 484
+wait 6000
+on Trust Project
+wait 2500
+click 512 453
+wait 4000
+key esc
+wait 400
+see opened
+double 134 171
+wait 2500
+click 700 141
+type getippt
+wait 800
+see typed text in the open file
+right 158 195
+wait 1200
+on Delete...
+wait 2000
+see delete question
+click 509 373
+wait 2500
+see readme deleted
+click 200 400
+wait 300
+click 16 17
+wait 1000
+click 96 17
+wait 800
+on Undo
+wait 1500
+see undo asks
+click 674 194
+wait 2500
+see readme back and text still typed
+run Get-ChildItem -Name 'C:\worktest\Übung mit Leerzeichen'
+click 200 400
+wait 300
+click 16 17
+wait 1000
+click 96 17
+wait 800
+on Redo
+wait 2000
+see redo asks
+read
+click 674 194
+wait 2500
+see after redo
+run Get-ChildItem -Name 'C:\worktest\Übung mit Leerzeichen'; Get-Content 'C:\worktest\Übung mit Leerzeichen\lf.txt'

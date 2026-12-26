@@ -1,0 +1,16 @@
+close System Properties
+key win+d
+wait 1000
+layout 00000407
+run Start-Process explorer C:\worktest\app
+wait 5000
+windows
+type ferris-idea
+wait 1000
+see explorer with the program chosen
+key enter
+wait 12000
+see after enter in explorer
+windows
+read
+run Get-Process ferris-idea -ErrorAction SilentlyContinue | Format-Table Id, StartTime, MainWindowTitle

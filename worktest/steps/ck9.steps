@@ -10,9 +10,6 @@ type C:\worktest\app\ferris-idea.exe ui "C:\worktest\cargo-demo"
 key enter
 wait 9000
 see trust question
-key esc
-wait 500
-see after escape
 key tab tab
 wait 700
 see trust project chosen
