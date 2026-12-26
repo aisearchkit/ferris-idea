@@ -234,11 +234,64 @@ jobs:
           project=$(mktemp -d)
           python3 -I scripts/mcpb/conformance.py server -- /usr/bin/ferris-idea mcp "$project" --tools all
 
+  # A native Intel build for users on x86_64 Macs. It is ad-hoc signed and deliberately
+  # not notarized: no Apple Developer credentials enter GitHub Actions. The ZIP is still
+  # covered by this workflow's build-provenance attestation.
+  macos-intel:
+    name: macOS Intel x86_64
+    needs: [version, mcpb]
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mcpb
+          path: mcpb
+      - name: Verify the native Intel toolchain
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          rustc -vV
+          cargo --version
+      - name: Build and verify the Intel app
+        run: |
+          set -euo pipefail
+          scripts/bundle-macos.sh --out dist
+          app=dist/FerrisIDEA.app
+          binary="$app/Contents/MacOS/ferris-idea"
+          test "$(lipo -archs "$binary")" = x86_64
+          version_output=$("$binary" --version)
+          printf '%s\n' "$version_output" | grep -Eq "^ferris-idea $VERSION( |$)"
+          codesign --verify --deep --strict "$app"
+      - name: Package the app and its checksum
+        run: |
+          set -euo pipefail
+          archive="FerrisIDEA-$VERSION-macos-x86_64.zip"
+          ditto -c -k --sequesterRsrc --keepParent dist/FerrisIDEA.app "dist/$archive"
+          (cd dist && shasum -a 256 "$archive" > "$archive.sha256")
+          ditto -x -k "dist/$archive" dist/verify
+          codesign --verify --deep --strict dist/verify/FerrisIDEA.app
+          test "$(dist/verify/FerrisIDEA.app/Contents/MacOS/ferris-idea --version | sed -E 's/^ferris-idea ([^ ]+).*/\1/')" = "$VERSION"
+      - name: Check the MCP server in the Intel app
+        run: python3 -I scripts/mcpb/conformance.py bundle "mcpb/ferris-idea-mcp-$VERSION.mcpb" --program dist/FerrisIDEA.app/Contents/MacOS/ferris-idea
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-x86_64
+          path: |
+            dist/FerrisIDEA-*-macos-x86_64.zip
+            dist/FerrisIDEA-*-macos-x86_64.zip.sha256
+          if-no-files-found: error
+
   # Writes to the release, never to a published one. It adds exactly the files the build jobs
   # produced, so the provenance covers what CI built and nothing else.
   draft:
     name: Provenance, files to the draft release
-    needs: [version, linux, mcpb, mcp-check]
+    needs: [version, linux, mcpb, mcp-check, macos-intel]
     if: github.event_name == 'push' || inputs.action == 'draft'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -366,6 +419,7 @@ jobs:
           v=$VERSION
           printf '%s\n' \
             "FerrisIDEA-$v-macos-arm64.dmg" "FerrisIDEA-$v-macos-arm64.dmg.sha256" \
+            "FerrisIDEA-$v-macos-x86_64.zip" "FerrisIDEA-$v-macos-x86_64.zip.sha256" \
             "ferris-idea-$v-linux-x86_64-unsigned.tar.gz" "ferris-idea-$v-linux-aarch64-unsigned.tar.gz" \
             "ferris-idea-serve-$v-linux-x86_64-unsigned.tar.gz" "ferris-idea-serve-$v-linux-aarch64-unsigned.tar.gz" \
             "ferris-idea-$v-x86_64-unsigned.AppImage" "ferris-idea-$v-aarch64-unsigned.AppImage" \
@@ -392,7 +446,7 @@ jobs:
           set -euo pipefail
           cd assets
           for f in *; do
-            case "$f" in FerrisIDEA-*-macos-* | *.intoto.jsonl) continue ;; esac
+            case "$f" in FerrisIDEA-*-macos-arm64.dmg* | *.intoto.jsonl) continue ;; esac
             gh attestation verify "$f" --repo "$GITHUB_REPOSITORY" --bundle "ferris-idea-$VERSION.intoto.jsonl" \
               --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" >/dev/null
             echo "provenance verified: $f"

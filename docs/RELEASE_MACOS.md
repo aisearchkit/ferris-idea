@@ -3,14 +3,30 @@
 **Status:** v1 · 2026-11-17 · Experimental: not yet run with a Developer ID. How the signed and notarized macOS download of a release is built
 ([SPEC-0282](specifications/SPEC-0282-macos-app-bundle.md) v3, behaviours 4a and 9–15).
 
-The download is a DMG with `FerrisIDEA.app`, signed with the project's Developer ID, notarized by
-Apple and stapled, so it opens on any Mac without a Gatekeeper warning, also offline.
-`scripts/release-macos.sh` builds and checks it. With `--upload` it adds the DMG to the release's
-draft; publishing the release is a separate step that needs the project owner's approval.
+The Apple-silicon download is a DMG with `FerrisIDEA.app`, signed with the project's Developer ID,
+notarized by Apple and stapled, so it opens without a Gatekeeper warning, also offline.
+`scripts/release-macos.sh` builds and checks it. Intel Macs receive a separate app ZIP from the
+Release workflow; it is ad-hoc signed and not notarized (see below). With `--upload`, the DMG is
+added to the release's draft; publishing the release is a separate step that needs the project
+owner's approval.
 
 No credential, key, certificate hash, team ID or Apple account detail belongs in this repository,
 in a commit, a log or a release note. The scripts read them from the keychain or the environment
 at run time and never print them.
+
+## Intel release artifact (automated)
+
+The Release workflow also builds the Intel app natively on GitHub's `macos-15-intel` runner. It
+publishes `FerrisIDEA-<version>-macos-x86_64.zip`, which contains `FerrisIDEA.app`, plus a `.sha256`
+file. The app is ad-hoc signed and is **not notarized**: Apple Developer credentials are not stored
+in GitHub Actions. The workflow verifies the binary architecture, app signature, version, extracted
+archive and MCP server, then attests the ZIP and checksum as build outputs.
+
+On an Intel Mac, verify the checksum against `SHA256SUMS`, extract the ZIP, and move
+`FerrisIDEA.app` to `/Applications`. Because the app is not notarized, Gatekeeper may block its first
+launch. Only open it if you trust the release and have verified its checksum: in Finder, Control-click
+the app, choose **Open**, then confirm the macOS prompt. This is a separate, less trusted distribution
+path than the signed and notarized Apple-silicon DMG.
 
 ## One-time setup (the project owner, on the Mac that builds releases)
 

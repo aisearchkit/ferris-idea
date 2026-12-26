@@ -12,6 +12,7 @@ has these files. `<v>` is the version without the `v`.
 | File | Platform | Built by | Signature |
 |---|---|---|---|
 | `FerrisIDEA-<v>-macos-arm64.dmg` and its `.sha256` | macOS on Apple silicon | the maintainer's Mac: `scripts/release-macos.sh` ([RELEASE_MACOS.md](RELEASE_MACOS.md)) | Developer ID, notarized and stapled |
+| `FerrisIDEA-<v>-macos-x86_64.zip` and its `.sha256` | macOS on Intel | Release workflow on `macos-15-intel`; contains `FerrisIDEA.app` | ad-hoc signature; not notarized; build provenance attested |
 | `ferris-idea-<v>-linux-x86_64-unsigned.tar.gz`, `…-aarch64-unsigned.tar.gz` | Linux, glibc 2.39 or later | the Release workflow: `scripts/release-linux.sh --unsigned` | none (see below) |
 | `ferris-idea-serve-<v>-linux-x86_64-unsigned.tar.gz`, `…-aarch64-unsigned.tar.gz` | Linux server for self-hosting, glibc 2.39 or later, no window libraries (SPEC-0354 behaviour 10a) | the same | none |
 | `ferris-idea-<v>-x86_64-unsigned.AppImage`, `…-aarch64-unsigned.AppImage` | the same | the same | none |
@@ -54,10 +55,11 @@ SHA-1 in the `.zsync` file. Ferris IDEA itself never looks for updates
 embedded signature yet (open point: it needs the maintainer's key, which never enters CI); check
 the new file with `SHA256SUMS` and its attestation as above.
 
-**Not in a release yet:**
-
-- **macOS on Intel (x86_64 or universal DMG): Planned.** `scripts/release-macos.sh` builds for the
-  architecture of the Mac it runs on.
+**macOS on Intel.** The Release workflow builds natively on GitHub's `macos-15-intel` runner and
+publishes `FerrisIDEA-<v>-macos-x86_64.zip`, containing the app bundle. It is ad-hoc signed and
+not notarized because Apple Developer credentials must never enter CI. Verify its `.sha256` file
+and the release's build provenance before use. macOS may require the user to approve opening an
+unnotarized app; see [RELEASE_MACOS.md](RELEASE_MACOS.md).
 - **Windows: Planned.** Every crate, the window included, compiles for Windows, but no Ferris IDEA
   window has been opened there yet ([WINDOWS_PORT.md](architecture/WINDOWS_PORT.md)). The Release
   workflow has no Windows job so far; its files will follow
@@ -78,8 +80,9 @@ the release can change.
 
 1. The version's commit is exported and tagged `vX.Y.Z` in the public repository.
 2. The tag starts the **Release** workflow (`.github/workflows/release.yml`). It checks that the tag
-   matches the version in `Cargo.toml`, builds the Linux files on GitHub's x86_64 and arm64 runners
-   and the MCP Bundle, attests their provenance (`ferris-idea-X.Y.Z.intoto.jsonl`) and adds them to
+   matches the version in `Cargo.toml`, builds the Linux files on GitHub's x86_64 and arm64 runners,
+   the Intel macOS app on `macos-15-intel`, and the MCP Bundle, attests their provenance
+   (`ferris-idea-X.Y.Z.intoto.jsonl`) and adds them to
    the tag's **draft** release, which it creates with the version's section of `CHANGELOG.md` as
    notes when there is none. A release of the tag that is already published is refused. Only the
    jobs that write to the release have write permission.
@@ -100,8 +103,9 @@ the release can change.
    gh workflow run release.yml --repo DamienDrash/ferris-idea --ref vX.Y.Z -f action=finalize -f tag=vX.Y.Z -f publish=true
    ```
 
-   It checks that the draft holds exactly the expected files (the DMG and its `.sha256`, the eight
-   Linux files and their two `.sha256` lists, the MCP Bundle and its `.sha256`, the provenance
+   It checks that the draft holds exactly the expected files (the signed Apple-silicon DMG and its
+   `.sha256`, the Intel app ZIP and its `.sha256`, the Linux files and their two `.sha256` lists,
+   the MCP Bundle and its `.sha256`, the provenance
    file), checks every `.sha256` file and the provenance of every file the workflow built, writes
    `SHA256SUMS` over all of them and attests it (`SHA256SUMS.intoto.jsonl`). Without `publish` the
    release stays a draft, which is the dry run; with `publish` it publishes the release, and only
