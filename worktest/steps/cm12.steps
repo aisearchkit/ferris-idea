@@ -53,7 +53,7 @@ read
 wheel 200 400 30
 wait 900
 see top of the edit list
-click 250 708
+click 250 696
 wait 700
 see after a press on the arrow
 key esc
