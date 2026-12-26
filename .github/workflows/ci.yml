@@ -52,6 +52,25 @@ jobs:
       # them, so a green run does not prove those.
       - run: cargo test --workspace --no-fail-fast
 
+  build-macos-intel:
+    name: Build macOS Intel x86_64 app
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - name: Build the app bundle
+        run: |
+          set -euo pipefail
+          scripts/bundle-macos.sh --out dist
+          binary=dist/FerrisIDEA.app/Contents/MacOS/ferris-idea
+          test "$(uname -m)" = x86_64
+          test "$(lipo -archs "$binary")" = x86_64
+          "$binary" --version
+          codesign --verify --deep --strict dist/FerrisIDEA.app
+
   build-macos:
     runs-on: macos-latest
     steps:
