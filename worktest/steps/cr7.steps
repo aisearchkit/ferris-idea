@@ -48,4 +48,21 @@ double-on demo
 wait 9000
 see connected
 read
-run Get-Content C:\worktest\ssh-demo\sshd.log
+click 530 506
+key ctrl+a
+type /c/worktest/ssh-demo/files
+key enter
+wait 5000
+see folder of the host
+read
+double-on notiz.txt
+wait 6000
+see file of the host
+read
+key ctrl+end
+type dritte Zeile äöü
+key ctrl+s
+wait 6000
+see saved to the host
+read
+run Get-Content -Encoding UTF8 C:\worktest\ssh-demo\files\notiz.txt; Get-ChildItem -Recurse -File "$env:LOCALAPPDATA\ferris-idea" -ErrorAction SilentlyContinue | Where-Object FullName -match 'remote' | ForEach-Object FullName
