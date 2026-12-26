@@ -10,7 +10,7 @@ permissions:
   actions: read
 env:
   # The run whose artifact "windows-x86_64" is tested: the one place to change for another build.
-  BUILD_RUN: "51940988346"
+  BUILD_RUN: "51950068702"
 jobs:
   work:
     name: ${{ matrix.steps }}
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        steps: [ck20, ck21, ck22]
+        steps: [cf6, cf8, cf9, cm4, cm5, cm11, cm12, ck17]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

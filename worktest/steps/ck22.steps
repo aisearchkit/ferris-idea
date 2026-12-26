@@ -41,3 +41,14 @@ see typed sqlite
 key enter
 wait 1500
 see sqlite by keys
+type neu2
+key tab
+type neu2.sqlite
+key tab tab tab tab tab tab tab
+wait 500
+see create file chosen by keys
+key enter
+wait 3000
+see file made by keys
+read
+run Get-ChildItem C:\worktest\db-demo | Format-Table Name, Length; cmd /c "icacls C:\worktest\db-demo\neu2.sqlite"

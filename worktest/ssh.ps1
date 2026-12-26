@@ -18,3 +18,4 @@ $env:PATH = 'C:\Program Files\Git\usr\bin;' + $env:PATH
 "account: $env:USERNAME"
 $t = & 'C:\Program Files\Git\usr\bin\ssh.exe' -o BatchMode=yes -i C:/worktest/ssh-demo/id -p 2222 "$env:USERNAME@127.0.0.1" 'pwd -P; uname; ls /c/worktest/ssh-demo/files' 2>&1; "by hand: $t"
 "log: $(Get-Content "$d\sshd.log" -ErrorAction SilentlyContinue)"
+# fourth

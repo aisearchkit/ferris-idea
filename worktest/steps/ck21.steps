@@ -25,22 +25,18 @@ wait 1500
 key enter
 wait 2500
 see database window by keys
-key shift+tab
-wait 400
-see one back
-key shift+tab
-wait 400
-see two back
-key tab tab
-key tab tab tab tab tab tab tab tab tab
-wait 400
-see tab 9
-key tab
+key tab tab tab tab tab tab tab tab tab tab
 wait 400
 see tab 10
 key tab
 wait 400
 see tab 11
-key tab
-wait 400
-see tab 12
+key enter
+wait 2500
+see dialog from the project by keys
+key enter
+wait 2500
+see source added by keys
+key ctrl+enter
+wait 1500
+see after ctrl enter

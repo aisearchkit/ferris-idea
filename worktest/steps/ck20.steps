@@ -1,4 +1,5 @@
 run worktest\ssh.ps1
+run [IO.File]::WriteAllText("$HOME\.ssh\config", "Host demo`n  HostName 127.0.0.1`n  Port 2222`n  User runneradmin`n  IdentityFile C:/worktest/ssh-demo/id`n")
 close System Properties
 key win+d
 wait 1000
@@ -23,19 +24,31 @@ read
 key enter
 wait 2500
 see host window by keys
-key shift+tab
-wait 400
-see one back
-key shift+tab
-wait 400
-see two back
-key shift+tab
-wait 400
-see three back
-key tab tab tab
-key tab
-wait 400
-see one on
-key tab
-wait 400
-see two on
+type demo
+key enter
+wait 9000
+see connected by keys
+read
+key ctrl+a
+type /c/worktest/ssh-demo/files
+key enter
+wait 5000
+see folder of the host by keys
+key down
+key enter
+wait 6000
+see file of the host by keys
+read
+key ctrl+end
+type dritte Zeile äöü
+key ctrl+s
+wait 6000
+see saved to the host by keys
+read
+run Get-Content -Encoding UTF8 C:\worktest\ssh-demo\files\notiz.txt
+key ctrl+shift+a
+wait 1200
+type add host
+wait 1500
+see actions for adding a host
+read
