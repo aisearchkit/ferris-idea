@@ -16,15 +16,26 @@ wait 400
 see opened
 key ctrl+shift+a
 wait 1200
-type tool window remote host
+type remote host
 wait 1500
 see action for the host window
+read
 key enter
 wait 2500
+see host window by keys
+key shift+tab
+wait 400
+see one back
+key shift+tab
+wait 400
+see two back
+key shift+tab
+wait 400
+see three back
+key tab tab tab
 key tab
 wait 400
-see focus after tab
-key enter
-wait 1500
-see after enter
-read
+see one on
+key tab
+wait 400
+see two on

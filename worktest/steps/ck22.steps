@@ -23,13 +23,21 @@ type new data source
 wait 1500
 key enter
 wait 2500
-see new connection by keys
-key tab
-wait 300
-see new connection tab 1
-key tab
-wait 300
-see new connection tab 2
-key tab
-wait 300
-see new connection tab 3
+key shift+tab shift+tab shift+tab shift+tab
+wait 400
+see four back
+key shift+tab
+wait 400
+see five back
+key shift+tab
+wait 400
+see six back
+key enter
+wait 1000
+see list of systems by keys
+type SQLite
+wait 1000
+see typed sqlite
+key enter
+wait 1500
+see sqlite by keys
