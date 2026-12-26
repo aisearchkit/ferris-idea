@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        steps: [cm1, cm2, cm3, cm3c, cm6, cm7, cm8, cm9, cm10, cm14, cr1, cr2, cr3, cr4, cr5, cr6, cr7, cr8, cr9, cm12]
+        steps: [ck1, ck2, ck3, ck4, ck5, ck6, ck7, ck8, ck9, ck9b, ck9c, ck10, ck11, ck12b, ck13, ck14, ck15, ck16b, ck18, ck19, ck20, ck21, ck22, window-keys, altgr]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
