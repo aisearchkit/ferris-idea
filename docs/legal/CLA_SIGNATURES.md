@@ -6,3 +6,4 @@ pull request of that contributor, and links the pull request with the acceptance
 
 | GitHub login | CLA version | Accepted in | Date | For an organisation |
 |---|---|---|---|---|
+| `sdevit` | `1.2` | [PR #1](https://github.com/aisearchkit/ferris-idea/pull/1) | `2026-12-27` | — |
