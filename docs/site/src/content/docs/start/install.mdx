@@ -13,6 +13,7 @@ carries over to every command on this site.
 | Platform | What you get | Status |
 |---|---|---|
 | macOS on Apple Silicon | the window and the `ferris-idea` command, signed and notarized | <Status is="works" /> |
+| macOS on Intel (x86_64) | app bundle ZIP; ad-hoc signed, not notarized | <Status is="works" /> |
 | Linux x86_64 and aarch64 | AppImage, Debian package or portable archive; the window is verified on macOS only | <Status is="works" /> |
 | Container (Linux x86_64 and aarch64) | the headless MCP server for a mounted folder, no window | <Status is="works" /> |
 | Windows | there is no Windows build to package yet | <Status is="planned" /> |
@@ -25,9 +26,14 @@ carries over to every command on this site.
   container={'docker run -i --rm -v "$PWD:/workspace" ghcr.io/damiendrash/ferris-idea'}
 />
 
-- **macOS without Homebrew:** download `FerrisIDEA-<version>-macos-arm64.dmg` from the
+- **macOS on Apple Silicon without Homebrew:** download `FerrisIDEA-<version>-macos-arm64.dmg` from the
   [latest release](https://github.com/DamienDrash/ferris-idea/releases/latest), open it and drag
-  Ferris IDEA to Applications. The command line program is inside the app:
+  Ferris IDEA to Applications.
+- **macOS on Intel (x86_64):** download `FerrisIDEA-<version>-macos-x86_64.zip` from the
+  [latest release](https://github.com/DamienDrash/ferris-idea/releases/latest), extract it and move
+  `FerrisIDEA.app` to Applications. This build is ad-hoc signed, not notarized; verify its checksum
+  and use Finder's Control-click → Open to approve its first launch if Gatekeeper asks.
+- The command line program is inside the app:
   `/Applications/FerrisIDEA.app/Contents/MacOS/ferris-idea`.
 - **Linux files** are on the [latest release](https://github.com/DamienDrash/ferris-idea/releases/latest):
   `ferris-idea_<version>_amd64-unsigned.deb` and `…_arm64-unsigned.deb`,
@@ -40,8 +46,9 @@ carries over to every command on this site.
 
 ## Check what you downloaded
 
-The macOS app is signed with a Developer ID, notarized and stapled; macOS checks it when you open it.
-The Linux files carry `-unsigned` in their names: what vouches for them is the build provenance
+The Apple-silicon macOS app is signed with a Developer ID, notarized and stapled. The Intel app is
+ad-hoc signed and not notarized; check its checksum and build provenance before opening it. The Linux
+files carry `-unsigned` in their names: what vouches for them is the build provenance
 GitHub records for the release workflow, and the checksums of the release.
 
 <Command

@@ -52,6 +52,40 @@ jobs:
       # them, so a green run does not prove those.
       - run: cargo test --workspace --no-fail-fast
 
+  build-macos-intel:
+    name: Build macOS Intel x86_64 app
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup show
+      - name: Build the app bundle
+        run: |
+          set -euo pipefail
+          scripts/bundle-macos.sh --out dist
+          binary=dist/FerrisIDEA.app/Contents/MacOS/ferris-idea
+          test "$(uname -m)" = x86_64
+          test "$(lipo -archs "$binary")" = x86_64
+          version_output=$("$binary" --version)
+          version=$(printf '%s\n' "$version_output" | sed -E 's/^ferris-idea ([^ ]+).*/\1/')
+          codesign --verify --deep --strict dist/FerrisIDEA.app
+          archive="FerrisIDEA-$version-macos-x86_64.zip"
+          ditto -c -k --sequesterRsrc --keepParent dist/FerrisIDEA.app "dist/$archive"
+          (cd dist && shasum -a 256 "$archive" > "$archive.sha256")
+          ditto -x -k "dist/$archive" dist/verify
+          codesign --verify --deep --strict dist/verify/FerrisIDEA.app
+          test "$(dist/verify/FerrisIDEA.app/Contents/MacOS/ferris-idea --version)" = "$version_output"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ferris-idea-macos-x86_64
+          path: |
+            dist/FerrisIDEA-*-macos-x86_64.zip
+            dist/FerrisIDEA-*-macos-x86_64.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
   build-macos:
     runs-on: macos-latest
     steps:

@@ -56,7 +56,13 @@ binary="$target/$profile/ferris-idea"
 version=$(cargo pkgid -p ferris-idea | sed 's/.*[#@]//')
 case "$version" in [0-9]*.[0-9]*.[0-9]*) ;; *) fail "cannot read the version from Cargo: $version" ;; esac
 # The oldest macOS the binary was linked for, read from its load commands.
-min_os=$(otool -l "$binary" | awk '/LC_BUILD_VERSION/{b=1} b && $1=="minos"{print $2; exit}')
+# Newer linkers emit LC_BUILD_VERSION (minos); older macOS deployment targets can
+# still produce LC_VERSION_MIN_MACOSX (version). Both encode the minimum OS version.
+min_os=$(otool -l "$binary" | awk '
+  $1 == "cmd" { command = $2; next }
+  command == "LC_BUILD_VERSION" && $1 == "minos" { print $2; exit }
+  command == "LC_VERSION_MIN_MACOSX" && $1 == "version" { print $2; exit }
+')
 [ -n "$min_os" ] || fail "cannot read the minimum macOS version of $binary"
 
 app="$out/FerrisIDEA.app"
